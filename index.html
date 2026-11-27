@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="de" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rezepte</title>
+<meta name="description" content="Meine Backrezepte – lokal auf dem Handy gespeichert">
+<meta name="theme-color" content="#FBF8F3">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="vendor/fonts/fonts.css">
+<link rel="stylesheet" href="app.css">
+<script>
+  // Theme vor dem ersten Zeichnen setzen (kein Aufblitzen)
+  (function () {
+    var t = 'system';
+    try { t = localStorage.getItem('theme') || 'system'; } catch (e) {}
+    var dark = t === 'dark' || (t === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
+    document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+  })();
+</script>
+</head>
+<body>
+<main id="app" aria-live="polite"></main>
+
+<dialog id="sheet" class="sheet" aria-labelledby="sheet-title"></dialog>
+<dialog id="lightbox" class="lightbox" aria-label="Foto">
+  <button class="lightbox-close" data-act="closeLightbox" aria-label="Schließen">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+  </button>
+  <img alt="">
+</dialog>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<input type="file" id="filePhoto" accept="image/*" multiple hidden>
+<input type="file" id="fileBackup" accept="application/json,.json" hidden>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
